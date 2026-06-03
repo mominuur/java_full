@@ -1,0 +1,46 @@
+// The 'plugins' block is where you declare the Gradle plugins your project needs.
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.3.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example1'
+version = '0.0.1-SNAPSHOT'
+description = 'project for revising Spring Boot'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+// The 'repositories' block is where you declare the repositories from which to download dependencies.
+repositories {
+	// 'mavenCentral()' is the most common repository for Java libraries.
+	mavenCentral()
+}
+
+dependencies {
+	// 'implementation' dependencies are required for compiling and running your code.
+	// 'spring-boot-starter-webmvc' is a starter dependency that includes everything needed to build a web application with Spring MVC.
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.modelmapper:modelmapper:3.2.0'
+	implementation 'com.h2database:h2'
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	// 'testImplementation' dependencies are only needed for compiling and running tests.
+	// 'spring-boot-starter-webmvc-test' provides testing support for Spring MVC applications.
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	// 'testRuntimeOnly' dependencies are only needed for running tests.
+	// 'junit-platform-launcher' is used to launch tests on the JUnit Platform.
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// The 'tasks.named('test')' block allows you to customize the 'test' task.
+tasks.named('test') {
+	// 'useJUnitPlatform()' configures the test task to use JUnit Platform (JUnit 5) for running tests.
+	useJUnitPlatform()
+}
